@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pemantik · Generator Pertanyaan Acak untuk Memulai Obrolan</title>
+  <meta name="description" content="Generator pertanyaan acak berbahasa Indonesia untuk memulai obrolan: pembuka obrolan, obrolan mendalam, pasangan, teman, trivia, keluarga, dan masih banyak lagi. Gratis, tanpa login.">
+  <meta name="theme-color" content="#FAF1E6">
+
+  <!-- Plus Jakarta Sans: rancangan huruf asli Indonesia, bentuknya hangat dan ramah, pas untuk situs berbahasa Indonesia yang santai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#generator">Langsung ke generator</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="#generator">
+        <!-- Ikon korek api: "pemantik" adalah yang menyalakan obrolan, jadi lambangnya korek api, bukan ornamen generik -->
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5c2.2 2 3.4 3.8 3.4 5.6a3.4 3.4 0 1 1-6.8 0c0-1.8 1.2-3.6 3.4-5.6Z" fill="#A8431C"/>
+          <path d="M12 13.5v7" stroke="#3E2D23" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        Pemantik
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="#generator">Generator</a>
+        <a href="#kategori">Kategori</a>
+        <a href="#roda">Roda</a>
+        <a href="#tentang">Tentang</a>
+      </nav>
+      <a class="btn btn-primary btn-small header-cta" href="#generator">Ambil pertanyaan</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobilePanel" aria-label="Buka menu navigasi">
+        <svg class="icon icon-open" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="mobile-panel" id="mobilePanel" data-open="false">
+      <a href="#generator">Generator</a>
+      <a href="#kategori">Kategori</a>
+      <a href="#roda">Roda</a>
+      <a href="#tentang">Tentang</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====== Hero + Generator ====== -->
+    <section class="hero" aria-labelledby="judulUtama">
+      <div class="wrap">
+        <p class="stat-badge">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2z"/>
+          </svg>
+          <span id="statCount">263</span> pertanyaan · 9 kategori + mode campuran · gratis
+        </p>
+        <h1 id="judulUtama">Generator <span class="accent">Pertanyaan Acak</span></h1>
+        <p class="sub">Mulai dari pertanyaan di bawah, klik sekali lagi untuk dapat yang baru, dan pilih kategori kapan saja. Tanpa akun, tanpa pengaturan.</p>
+      </div>
+    </section>
+
+    <section class="generator" id="generator" aria-label="Generator pertanyaan">
+      <div class="wrap">
+        <div class="gen-card">
+          <div class="gen-top">
+            <p class="gen-label">Siap dipakai</p>
+            <div class="select-group">
+              <label for="kategori">Kategori</label>
+              <div class="select-wrap">
+                <select id="kategori"></select>
+              </div>
+            </div>
+          </div>
+
+          <span class="chip" id="chip"><span class="dot" id="chipDot"></span><span id="chipName">Campuran</span></span>
+
+          <div class="q-area">
+            <p class="q-text" id="qText" tabindex="-1" aria-live="polite">Menyiapkan pertanyaan pertama…</p>
+            <p class="gen-error" id="genError" hidden>Waduh, ada yang error saat menyiapkan pertanyaan. Muat ulang halaman ini, lalu coba lagi ya.</p>
+          </div>
+
+          <div class="gen-actions">
+            <button class="btn btn-primary" type="button" id="btnNew">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 6h4l3 6 3-6h4M4 18h4l3-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="18.5" cy="16" r="2.2" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              Pertanyaan baru
+            </button>
+            <button class="btn btn-ghost" type="button" id="btnCopy">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="2"/>
+                <path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <span id="copyLabel">Salin</span>
+            </button>
+          </div>
+
+          <p class="pool-note">Tanpa pengulangan: masih ada <span id="poolLeft">…</span> pertanyaan lain di ronde kategori ini.</p>
+
+          <noscript>
+            <p class="gen-error" style="margin-top:1rem;">Generator ini butuh JavaScript untuk berputar. Kamu tetap bisa membaca daftar kategori dan cara pakainya di halaman ini.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Kategori ====== -->
+    <section id="kategori" aria-labelledby="judulKategori">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="judulKategori">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3.5" y="3.5" width="7" height="7" rx="2" stroke="currentColor" stroke-width="2"/>
+              <rect x="13.5" y="3.5" width="7" height="7" rx="3.5" stroke="currentColor" stroke-width="2"/>
+              <rect x="3.5" y="13.5" width="7" height="7" rx="3.5" stroke="currentColor" stroke-width="2"/>
+              <rect x="13.5" y="13.5" width="7" height="7" rx="2" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            Pilih kategorimu
+          </h2>
+          <p>Sepuluh jenis pertanyaan untuk suasana yang berbeda. Klik salah satu untuk memakainya di generator.</p>
+        </div>
+        <div class="cat-grid" id="catGrid"><!-- diisi dari data --></div>
+      </div>
+    </section>
+
+    <!-- ====== Roda ====== -->
+    <section id="roda" aria-labelledby="judulRoda">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="judulRoda">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 3.5v17M3.5 12h17" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+            Susah memilih? Putar rodanya
+          </h2>
+          <p>Serahkan pilihan kategori ke roda. Setelah berhenti, pertanyaan dari kategori pilihan roda langsung siap di atas.</p>
+        </div>
+        <div class="roda-grid">
+          <div class="wheel-box">
+            <svg class="wheel-pointer" width="30" height="24" viewBox="0 0 30 24" aria-hidden="true">
+              <path d="M15 24L2 2h26L15 24z" fill="#3E2D23"/>
+            </svg>
+            <div class="wheel-clip">
+              <canvas id="wheel" width="480" height="480" role="img" aria-label="Roda berisi sepuluh kategori pertanyaan"></canvas>
+            </div>
+          </div>
+          <div class="roda-side">
+            <p>Setiap bagian roda mewakili satu kategori, termasuk mode campuran. Roda berputar sekitar empat detik, lalu hasilnya langsung dipakai oleh generator.</p>
+            <button class="btn btn-primary" type="button" id="spinBtn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Putar roda
+            </button>
+            <p class="wheel-result" id="wheelResult" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Tentang ====== -->
+    <section id="tentang" aria-labelledby="judulTentang">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="judulTentang">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h4L20 13.5 13.5 20 4 10.5v-4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="8" cy="8" r="1.4" fill="currentColor"/>
+            </svg>
+            Tentang Pemantik
+          </h2>
+        </div>
+        <div class="tentang-body">
+          <p>Banyak obrolan berhenti bukan karena orangnya tidak akur, tapi karena tidak ada yang memulai. Pemantik adalah alat kecil untuk momen itu: satu klik menghasilkan satu pertanyaan, dan obrolan jalan lagi. Semua pertanyaan ditulis dalam bahasa Indonesia yang santai, dikurasi dari berbagai sumber pemantik obrolan lalu ditulis ulang supaya enak dibacakan langsung.</p>
+          <p>Cara pakainya sederhana. Pilih kategori yang paling mendekati suasana kalian, klik pertanyaan baru, bacakan ke kelompok, lalu biarkan semua orang kebagian giliran menjawab. Kalau sedang membagi layar di acara daring, tombol salin membuat pertanyaan mudah ditempel ke chat.</p>
+          <ul>
+            <li>Beri orang waktu berpikir. Tidak semua pertanyaan harus dijawab cepat.</li>
+            <li>Ikut menjawab pertanyaanmu sendiri supaya obrolan berjalan dua arah.</li>
+            <li>Lanjutkan dengan pertanyaan susulan seperti "kenapa" atau "lalu bagaimana", di situ cerita yang bagus biasanya mulai.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== FAQ ====== -->
+    <section id="faq" aria-labelledby="judulFaq">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="judulFaq">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9.5 9a2.8 2.8 0 1 1 4.3 2.4c-.8.5-1.8 1.1-1.8 2.1v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="17.3" r="1.2" fill="currentColor"/>
+              <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            Pertanyaan singkat
+          </h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Apakah perlu daftar akun atau bayar?</summary>
+            <p>Tidak. Halaman ini bisa langsung dipakai begitu dibuka: tanpa akun, tanpa iklan, tanpa biaya.</p>
+          </details>
+          <details>
+            <summary>Kenapa pertanyaannya tidak berulang?</summary>
+            <p>Setiap kategori punya kumpulan yang diacak menjadi satu ronde. Pertanyaan tidak akan muncul dua kali sebelum ronde itu habis. Setelah semua sudah keluar, ronde baru dimulai dengan urutan acak yang berbeda.</p>
+          </details>
+          <details>
+            <summary>Cocok dipakai untuk acara seperti apa?</summary>
+            <p>Kumpul teman, perjalanan keluarga, acara komunitas, pembuka rapat organisasi, sampai obrolan berdua. Pilih kategori yang paling pas, lalu bacakan satu pertanyaan ke seluruh kelompok.</p>
+          </details>
+          <details>
+            <summary>Dari mana pertanyaannya berasal?</summary>
+            <p>Dikurasi dari berbagai situs pemantik obrolan dan artikel ice breaking berbahasa Indonesia, lalu ditulis ulang dengan gaya yang santai dan seragam. Mode campuran menggabungkan seluruh kategori jadi satu kumpulan.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="logo" href="#generator">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2.5c2.2 2 3.4 3.8 3.4 5.6a3.4 3.4 0 1 1-6.8 0c0-1.8 1.2-3.6 3.4-5.6Z" fill="#A8431C"/>
+              <path d="M12 13.5v7" stroke="#3E2D23" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            Pemantik
+          </a>
+          <p>Dibuat untuk obrolan hangat bersama orang-orang di sekitarmu.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Navigasi footer">
+          <a href="#generator">Generator</a>
+          <a href="#kategori">Kategori</a>
+          <a href="#roda">Roda</a>
+          <a href="#tentang">Tentang</a>
+          <a href="#faq">Pertanyaan singkat</a>
+        </nav>
+      </div>
+      <p class="footer-fine">Pemantik, gratis tanpa iklan. Semua pertanyaan berbahasa Indonesia dan bisa dipakai siapa saja.</p>
+    </div>
+  </footer>
+
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
